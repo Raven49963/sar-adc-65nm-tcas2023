@@ -221,30 +221,7 @@ tr:hover td{background:rgba(63,224,197,.04)}
 .badge.warn{background:rgba(244,114,114,.14);color:var(--coral)}
 .badge.neutral{background:rgba(159,179,200,.14);color:var(--muted)}
 
-/* Social cards gallery */
-.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.social-item{
-  background:var(--surf);border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  display:flex;flex-direction:column;
-}
-.social-thumb{
-  background:#060A10;aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center;
-  border-bottom:1px solid var(--border);
-}
-.social-thumb img{width:100%;height:100%;object-fit:contain}
-.social-meta{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.social-title{font-weight:700;color:var(--txt)}
-.social-desc{font-size:var(--t-sm);color:var(--muted);margin-top:2px}
-
-/* Copy blurbs & Honest caveats */
-.blurb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-.blurb-box{
-  background:var(--surf);border:1px solid var(--border);border-radius:16px;padding:18px 20px;
-}
-.blurb-text{
-  font-size:var(--t-sm);color:var(--muted);white-space:pre-line;margin:10px 0 14px;
-  background:var(--surf2);padding:12px 14px;border-radius:10px;border:1px solid var(--border);
-}
+/* Honest caveats */
 .caveat-box{
   margin-top:24px;padding:20px 24px;border-radius:16px;
   background:rgba(232,185,99,.06);border:1px solid rgba(232,185,99,.32);
@@ -261,7 +238,7 @@ footer{
 
 @media (max-width:1020px){
   .score-grid{grid-template-columns:repeat(2,1fr)}
-  .split-grid,.social-grid,.blurb-grid{grid-template-columns:1fr}
+  .split-grid{grid-template-columns:1fr}
   .stage-foot,.fft-strip{grid-template-columns:repeat(2,1fr)}
   .nav{display:none}
 }
@@ -280,7 +257,6 @@ footer{
     <a href="#fft" data-i18n="nav_fft">128点频谱</a>
     <a href="#evolution" data-i18n="nav_evo">20轮演进</a>
     <a href="#cases" data-i18n="nav_cases">33组后仿</a>
-    <a href="#social" data-i18n="nav_social">社媒海报</a>
   </nav>
   <div class="nav-actions">
     <button class="pill-btn" id="langBtn" onclick="toggleLang()">EN / 中文</button>
@@ -300,7 +276,7 @@ footer{
     </p>
     <div class="hero-cta">
       <a class="btn cta" href="#fft" data-i18n="cta_fft">交互式 128 点噪声频谱</a>
-      <a class="btn" href="#social" data-i18n="cta_social">下载 4 张高清宣传图</a>
+      <a class="btn" href="#evolution" data-i18n="cta_evo">20 轮演进与复位修复</a>
       <a class="btn" href="#cases" data-i18n="cta_cases">核验 33 组完整工况</a>
     </div>
 
@@ -339,7 +315,7 @@ footer{
         </div>
         <div class="stage-stat">
           <div class="k" data-i18n="sf_sim">全寄生后仿总核验规模</div>
-          <div class="v">33 组 · 18,750 次比较</div>
+          <div class="v" data-i18n="sf_sim_v">33 组 · 18,750 次比较</div>
         </div>
       </div>
     </div>
@@ -419,26 +395,26 @@ footer{
         <p class="sub" data-i18n="case_sub">涵盖 5 工艺角（TT/SS/FF/SF/FS）、5 组 PDK 局部失配 MC、65 点斜坡、局部细扫、105 拍慢热及 15 组正弦动态频谱。</p>
       </div>
       <div class="tab-group" id="caseFilters">
-        <button class="tab-btn active" onclick="renderCases('all', this)">全部 33 组</button>
-        <button class="tab-btn" onclick="renderCases('pass5', this)">5/5 全达标 (8)</button>
-        <button class="tab-btn" onclick="renderCases('gaps', this)">透明差距项 (7)</button>
-        <button class="tab-btn" onclick="renderCases('pvt', this)">工艺角 & MC (10)</button>
-        <button class="tab-btn" onclick="renderCases('ss', this)">SS 85°C 慢热 (4)</button>
+        <button class="tab-btn active" onclick="renderCases('all', this)" data-i18n="cf_all">全部 33 组</button>
+        <button class="tab-btn" onclick="renderCases('pass5', this)" data-i18n="cf_pass5">5/5 全达标 (8)</button>
+        <button class="tab-btn" onclick="renderCases('gaps', this)" data-i18n="cf_gaps">透明差距项 (7)</button>
+        <button class="tab-btn" onclick="renderCases('pvt', this)" data-i18n="cf_pvt">工艺角 & MC (10)</button>
+        <button class="tab-btn" onclick="renderCases('ss', this)" data-i18n="cf_ss">SS 85°C 慢热 (4)</button>
       </div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>工况 Case</th>
-            <th>有效帧</th>
-            <th>复位残差 (mV)</th>
-            <th>增益 (V/V)</th>
-            <th>功耗 (µW)</th>
+            <th data-i18n="th_case">工况 Case</th>
+            <th data-i18n="th_frames">有效帧</th>
+            <th data-i18n="th_rst">复位残差 (mV)</th>
+            <th data-i18n="th_gain">增益 (V/V)</th>
+            <th data-i18n="th_pwr">功耗 (µW)</th>
             <th>SNDR (dB)</th>
             <th>SFDR (dB)</th>
             <th>FoM (fJ)</th>
-            <th>判定 Status</th>
+            <th data-i18n="th_st">判定 Status</th>
           </tr>
         </thead>
         <tbody id="caseBody"></tbody>
@@ -446,96 +422,12 @@ footer{
     </div>
 
     <div class="caveat-box">
-      <h3 data-i18n="cav_title">工程边界与诚实披露（为什么不夸大宣传）</h3>
+      <h3 data-i18n="cav_title">工程边界与诚实披露</h3>
       <ul>
-        <li data-i18n="cav_1"><strong>满幅第二种子短板透明保留</strong>：0.920 Vpp 相干 9.53125 MHz 在种子 12345 下 5/5 达标（65.68 / 66.77 dB SFDR），但在种子 72341 下受三次谐波折叠（bin 55）影响为 62.28 / 63.54 dB（距 65.1 dB 差 1.56 dB）。</li>
-        <li data-i18n="cav_2"><strong>验证整片非流片封装签核</strong>：die12（320×320 µm）通过 1,601 项完整原始 DRC（0 违规），仅含 VDD/VSS/CLK1/CLK2 四个探针焊盘与两只时钟反偏保护二极管，未做 21 脚完整封装 IO 或硅片实测。</li>
-        <li data-i18n="cav_3"><strong>严格遵守工艺合规脱敏</strong>：本公开仓库仅发布脱敏指标、复算数据、交互展示与渲染图；原始 GDS、CDL、寄生提取网表、PDK 规则与原始仿真日志全部保留在本地授权环境。</li>
+        <li data-i18n="cav_1">满幅第二种子短板透明保留：0.920 Vpp 相干 9.53125 MHz 在种子 12345 下 5/5 达标（65.68 / 66.77 dB SFDR），但在种子 72341 下受三次谐波折叠（bin 55）影响为 62.28 / 63.54 dB（距 65.1 dB 差 1.56 dB）。</li>
+        <li data-i18n="cav_2">验证整片非流片封装签核：die12（320×320 µm）通过 1,601 项完整原始 DRC（0 违规），仅含 VDD/VSS/CLK1/CLK2 四个探针焊盘与两只时钟反偏保护二极管，未做 21 脚完整封装 IO 或硅片实测。</li>
+        <li data-i18n="cav_3">严格遵守工艺合规脱敏：本公开仓库仅发布脱敏指标、复算数据、交互展示与渲染图；原始 GDS、CDL、寄生提取网表、PDK 规则与原始仿真日志全部保留在本地授权环境。</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- SOCIAL MEDIA PROMO KIT -->
-  <section class="block" id="social">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow" data-i18n="soc_eye">SHAREABLE MEDIA KIT</div>
-        <h2 data-i18n="soc_title">高清社媒宣传海报与一键文案</h2>
-        <p class="sub" data-i18n="soc_sub">4 张基于真实 die12 版图与实测后仿数据渲染的高清无水印 PNG，适配 X / LinkedIn / 微信公众号 / 知乎 / 小红书 / 朋友圈。</p>
-      </div>
-    </div>
-    <div class="social-grid">
-      <div class="social-item">
-        <div class="social-thumb"><img src="assets/social/card-01-hero-poster.png" alt="Hero Milestone Poster"></div>
-        <div class="social-meta">
-          <div>
-            <div class="social-title">Card 01 · 主视觉封面海报 (16:9 · 1920×1080)</div>
-            <div class="social-desc">适合 X / LinkedIn / 公众号头图 / GitHub Social Preview</div>
-          </div>
-          <a class="pill-btn primary" href="assets/social/card-01-hero-poster.png" download>下载 PNG</a>
-        </div>
-      </div>
-      <div class="social-item">
-        <div class="social-thumb"><img src="assets/social/card-02-evolution.png" alt="20-Round Evolution Chart"></div>
-        <div class="social-meta">
-          <div>
-            <div class="social-title">Card 02 · 20 轮演进曲线图 (16:9 · 1920×1080)</div>
-            <div class="social-desc">展示面积 11.6× 压缩与四大指标逐步对齐论文复现目标</div>
-          </div>
-          <a class="pill-btn primary" href="assets/social/card-02-evolution.png" download>下载 PNG</a>
-        </div>
-      </div>
-      <div class="social-item">
-        <div class="social-thumb"><img src="assets/social/card-03-spectrum-pvt.png" alt="128-pt Noisy FFT and PVT Proof"></div>
-        <div class="social-meta">
-          <div>
-            <div class="social-title">Card 03 · 128 点噪声频谱与工艺角证据 (16:9 · 1920×1080)</div>
-            <div class="social-desc">面向硬核 IC 工程师：5 GHz 噪声 FFT + SS85 827× 修复 + 5C/5MC</div>
-          </div>
-          <a class="pill-btn primary" href="assets/social/card-03-spectrum-pvt.png" download>下载 PNG</a>
-        </div>
-      </div>
-      <div class="social-item">
-        <div class="social-thumb"><img src="assets/social/card-04-vertical-story.png" alt="Vertical Infographic Poster"></div>
-        <div class="social-meta">
-          <div>
-            <div class="social-title">Card 04 · 竖屏传播海报 (3:4 · 1200×1600)</div>
-            <div class="social-desc">专为小红书 / 微信朋友圈 / B站动态优化的大字排版</div>
-          </div>
-          <a class="pill-btn primary" href="assets/social/card-04-vertical-story.png" download>下载 PNG</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="blurb-grid">
-      <div class="blurb-box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong>中文社媒配文（小红书 / 朋友圈 / 知乎）</strong>
-          <button class="pill-btn" onclick="copyText('blurbCN', this)">一键复制</button>
-        </div>
-        <div class="blurb-text" id="blurbCN">AI 多智能体端到端复现了一颗 IEEE TCAS-I 2023 的 65nm 10-bit 20 MS/s SAR ADC，历经 20 轮物理版图与寄生提取闭环，在全寄生后仿口径下复现了论文表 III 的五项核心指标：
-
-• 核心面积：0.00212 mm² (55.98 × 37.80 µm，对齐论文 0.0022 mm²，较初代缩 11.6×)
-• 完整原始 Calibre DRC：0 / 1,601 零违例，LVS CORRECT
-• 128 点 5 GHz 瞬态噪声双种子后仿：53.3 µW | SNDR 55.88 dB | SFDR 66.05 dB | FoM 5.24 fJ/step（论文参考 54 µW / 54.7 dB / 65.1 dB / 6.1 fJ）
-• 33/33 组全寄生工况通过：覆盖 5 工艺角、5 组 MC 失配，SS 85°C 复位残差从 414.5 mV 修复至 0.50 mV！
-
-我们也把 0.920 Vpp 第二种子 63.54 dB SFDR 的剩余差距和验证片边界全部透明公开了。完整脱敏展示与交互频谱见 GitHub 👉 https://raven49963.github.io/sar-adc-65nm-tcas2023/</div>
-      </div>
-      <div class="blurb-box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong>English Post (X / LinkedIn / Hacker News)</strong>
-          <button class="pill-btn" onclick="copyText('blurbEN', this)">Copy Post</button>
-        </div>
-        <div class="blurb-text" id="blurbEN">We used multi-agent AI (Antigravity + Codex) to run 20 closed-loop physical layout & PEX iterations reproducing an IEEE TCAS-I 2023 10-bit 20 MS/s Passive-SDC SAR ADC in 65nm CMOS:
-
-• Core area: 0.002116 mm² (55.98 × 37.80 µm, matching the 0.0022 mm² paper target; 11.6× compaction from V5 baseline)
-• Full unmodified Calibre DRC: 0 / 1,601 violations (0 flat), LVS CORRECT
-• 128-pt 5 GHz transient-noise post-layout (dual seeds): 53.3 µW | 55.88 dB SNDR | 66.05 dB SFDR | 5.24 fJ/conv-step (paper ref: 54 µW / 54.7 dB / 65.1 dB / 6.1 fJ)
-• 33/33 post-layout cases passed across 5 PVT corners + 5 MC runs; fixed SS 85°C reset residual by 827× (414.5 mV → 0.501 mV).
-
-Interactive FFT explorer, full ledger & transparent caveats (no proprietary PDK/GDS leaked): https://raven49963.github.io/sar-adc-65nm-tcas2023/</div>
-      </div>
     </div>
   </section>
 
@@ -4593,14 +4485,14 @@ let CUR_SCORE = 'vb555500';
 
 const I18N = {
   zh:{
-    nav_layout:'芯片版图',nav_score:'论文对标',nav_fft:'128点频谱',nav_evo:'20轮演进',nav_cases:'33组后仿',nav_social:'社媒海报',nav_report:'完整报告',
+    nav_layout:'芯片版图',nav_score:'论文对标',nav_fft:'128点频谱',nav_evo:'20轮演进',nav_cases:'33组后仿',nav_report:'完整报告',
     hero_tag:'IEEE TCAS-I 2023 · AI 多智能体端到端 65nm 模拟芯片复现',
     hero_sub:'10-bit 20 MS/s Passive-SDC SAR ADC · 全芯片 0/1,601 DRC',
     hero_copy:'基于 65nm CMOS 工艺，历经 20 轮物理版图与寄生提取闭环迭代（V5 → R20 die12），在 55.98 × 37.80 µm 极小核心内完成原论文端到端后仿复现：实现 0/1,601 完整原始 DRC、LVS CORRECT，双种子 5 GHz 含噪后仿五项核心指标达到原论文表 III 复现门槛。',
-    cta_fft:'交互式 128 点噪声频谱',cta_social:'下载 4 张高清宣传图',cta_cases:'核验 33 组完整工况',
+    cta_fft:'交互式 128 点噪声频谱',cta_evo:'20 轮演进与复位修复',cta_cases:'核验 33 组完整工况',
     tab_core:'核心叠层 nest12 (55.98×37.80 µm)',tab_mom:'高层 MOM 电容 (M4–M7)',tab_die:'验证整片 die12 (320×320 µm)',
     btn_ann:'结构标注: 开',btn_ann_off:'结构标注: 关',
-    sf_core:'嵌入式核心尺寸 (nest12)',sf_drc:'完整原始 Calibre DRC (die12)',sf_lvs:'LVS / Calibre xRC 提取',sf_sim:'全寄生后仿总核验规模',
+    sf_core:'嵌入式核心尺寸 (nest12)',sf_drc:'完整原始 Calibre DRC (die12)',sf_lvs:'LVS / Calibre xRC 提取',sf_sim:'全寄生后仿总核验规模',sf_sim_v:'33 组 · 18,750 次比较',
     sc_eye:'VS IEEE TCAS-I 2023 TABLE III',sc_title:'五项核心指标复现对标原论文',
     sc_sub:'切换查看“标定中码 0.870 Vpp 相干双种子”与“论文原图 9.499375 MHz 0.920 Vpp 双种子”，数据全部来自 die12 同一套整片寄生提取。',
     sc_tab1:'标定中码 0.870 Vpp (双种子 5/5)',sc_tab2:'论文频点 9.499 MHz (双种子 5/5)',
@@ -4613,19 +4505,22 @@ const I18N = {
     ss_sub:'die05 在 72%/25% 原论文时钟下曾出现 414.5 mV 复位残差与 13→6 倒码；die12 通过分离延时与复位升压，105 拍慢热测试零倒码、残差 ≤ 0.555 mV。',
     case_eye:'FULL VERIFICATION LEDGER',case_title:'33 组整片后仿完整台账（33/33 功能通过）',
     case_sub:'涵盖 5 工艺角（TT/SS/FF/SF/FS）、5 组 PDK 局部失配 MC、65 点斜坡、局部细扫、105 拍慢热及 15 组正弦动态频谱。',
-    cav_title:'工程边界与诚实披露（为什么不夸大宣传）',
-    soc_eye:'SHAREABLE MEDIA KIT',soc_title:'高清社媒宣传海报与一键文案',
-    soc_sub:'4 张基于真实 die12 版图与实测后仿数据渲染的高清无水印 PNG，适配 X / LinkedIn / 微信公众号 / 知乎 / 小红书 / 朋友圈。'
+    cf_all:'全部 33 组',cf_pass5:'5/5 全达标 (8)',cf_gaps:'透明差距项 (7)',cf_pvt:'工艺角 & MC (10)',cf_ss:'SS 85°C 慢热 (4)',
+    th_case:'工况 Case',th_frames:'有效帧',th_rst:'复位残差 (mV)',th_gain:'增益 (V/V)',th_pwr:'功耗 (µW)',th_st:'判定 Status',
+    cav_title:'工程边界与诚实披露',
+    cav_1:'满幅第二种子短板透明保留：0.920 Vpp 相干 9.53125 MHz 在种子 12345 下 5/5 达标（65.68 / 66.77 dB SFDR），但在种子 72341 下受三次谐波折叠（bin 55）影响为 62.28 / 63.54 dB（距 65.1 dB 差 1.56 dB）。',
+    cav_2:'验证整片非流片封装签核：die12（320×320 µm）通过 1,601 项完整原始 DRC（0 违规），仅含 VDD/VSS/CLK1/CLK2 四个探针焊盘与两只时钟反偏保护二极管，未做 21 脚完整封装 IO 或硅片实测。',
+    cav_3:'严格遵守工艺合规脱敏：本公开仓库仅发布脱敏指标、复算数据、交互展示与渲染图；原始 GDS、CDL、寄生提取网表、PDK 规则与原始仿真日志全部保留在本地授权环境。'
   },
   en:{
-    nav_layout:'Silicon Layout',nav_score:'vs Paper',nav_fft:'128-pt FFT',nav_evo:'Evolution',nav_cases:'33 Cases',nav_social:'Social Kit',nav_report:'Full Report',
+    nav_layout:'Silicon Layout',nav_score:'vs Paper',nav_fft:'128-pt FFT',nav_evo:'Evolution',nav_cases:'33 Cases',nav_report:'Full Report',
     hero_tag:'IEEE TCAS-I 2023 · Autonomous AI Multi-Agent 65nm Analog IC Reproduction',
     hero_sub:'10-bit 20 MS/s Passive-SDC SAR ADC · 0 / 1,601 Full-Chip DRC',
     hero_copy:'Through 20 closed-loop physical layout and RC-extraction iterations (V5 → R20 die12) in 65nm CMOS, our 55.98 × 37.80 µm core reproduces the IEEE TCAS-I 2023 SAR ADC with 0/1,601 unmodified Calibre DRC, LVS CORRECT, and meets all five Table III numerical targets across dual 5 GHz transient-noise seeds.',
-    cta_fft:'Explore 128-pt Noisy FFT',cta_social:'Download 4 Promo PNGs',cta_cases:'Audit All 33 Cases',
+    cta_fft:'Explore 128-pt Noisy FFT',cta_evo:'20-Round Evolution & SS85 Fix',cta_cases:'Audit All 33 Cases',
     tab_core:'Core Stack nest12 (55.98×37.80 µm)',tab_mom:'Upper MOM Caps (M4–M7)',tab_die:'Verification Die die12 (320×320 µm)',
     btn_ann:'Annotations: ON',btn_ann_off:'Annotations: OFF',
-    sf_core:'Embedded Core Size (nest12)',sf_drc:'Full Raw Calibre DRC (die12)',sf_lvs:'LVS / Calibre xRC Extraction',sf_sim:'Post-Layout Verification Scope',
+    sf_core:'Embedded Core Size (nest12)',sf_drc:'Full Raw Calibre DRC (die12)',sf_lvs:'LVS / Calibre xRC Extraction',sf_sim:'Post-Layout Verification Scope',sf_sim_v:'33 Cases · 1,875 Frames',
     sc_eye:'VS IEEE TCAS-I 2023 TABLE III',sc_title:'All Five Table III Targets Reproduced',
     sc_sub:'Compare calibrated mid-code coherent dual-seed (0.870 Vpp @ 0.5555 V) and paper Fig.15/16 tone dual-seed (9.499375 MHz @ 0.920 Vpp), extracted from the exact same die12 PEX.',
     sc_tab1:'Mid-Code 0.870 Vpp (Dual-Seed 5/5)',sc_tab2:'Paper Tone 9.499 MHz (Dual-Seed 5/5)',
@@ -4638,14 +4533,17 @@ const I18N = {
     ss_sub:'die05 suffered 414.5 mV reset residue and a 13→6 reversal under strict 72%/25% paper clocks; die12 achieves 0 reversals across 105 slow-corner frames (≤ 0.555 mV).',
     case_eye:'FULL VERIFICATION LEDGER',case_title:'Complete 33-Case Post-Layout Verification Ledger (33/33 Functional Pass)',
     case_sub:'Includes 5 PVT corners, 5 PDK Monte-Carlo mismatch runs, 65-pt ramp, fine zoom, 105 slow-corner cycles, and 15 dynamic sine spectra.',
+    cf_all:'All 33 Cases',cf_pass5:'5/5 Met (8)',cf_gaps:'Known Gaps (7)',cf_pvt:'PVT & MC (10)',cf_ss:'SS 85°C Slow (4)',
+    th_case:'Case',th_frames:'Valid Frames',th_rst:'Reset Res. (mV)',th_gain:'Gain (V/V)',th_pwr:'Power (µW)',th_st:'Status',
     cav_title:'Transparent Engineering Scope & Known Caveats',
-    soc_eye:'SHAREABLE MEDIA KIT',soc_title:'High-Res Social Promo Cards & Ready-to-Post Copy',
-    soc_sub:'4 watermark-free high-DPI PNGs rendered from real die12 layout & post-layout data, tailored for X, LinkedIn, WeChat, Zhihu, and Xiaohongshu.'
+    cav_1:'Full-Scale Seed-2 HD3 Gap: Coherent 9.53125 MHz at 0.920 Vpp meets 5/5 on Seed 12345 (65.68 / 66.77 dB SFDR), but reaches 62.28 / 63.54 dB SFDR on Seed 72341 (-1.56 dB shy of 65.1 dB), dominated by folded HD3 at bin 55.',
+    cav_2:'Verification Die vs. Full Tapeout: die12 (320×320 µm) passes all 1,601 unmodified DRC rules with 4 probe pads (VDD/VSS/CLK1/CLK2) and 2 clock ESD diodes, rather than a full 21-pin packaged padring or silicon measurement.',
+    cav_3:'PDK / Foundry NDA Hygiene: This public showcase contains only sanitized metrics, recomputed spectra, and rasterized micrographs; all GDSII, CDL, PEX, rule decks, and simulator logs remain strictly local.'
   }
 };
 
-function toggleLang(){
-  LANG = LANG === 'zh' ? 'en' : 'zh';
+function applyLang(){
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.getAttribute('data-i18n');
     if(I18N[LANG][k]) el.textContent = I18N[LANG][k];
@@ -4653,6 +4551,11 @@ function toggleLang(){
   updateAnnBtn();
   renderScore(CUR_SCORE);
   renderEvo(CUR_EVO);
+}
+
+function toggleLang(){
+  LANG = LANG === 'zh' ? 'en' : 'zh';
+  applyLang();
 }
 
 function setLayoutView(mode, btn){
@@ -4804,10 +4707,18 @@ function renderEvo(metric, btn){
     btn.classList.add('active');
   }
   const cfg = {
-    area_mm2:{t:0.0022, unit:'mm²', min:0, max:0.028, lower:true, fmt:v=>v<0.005?v.toFixed(4):v.toFixed(3), cap:'从 V5 平面展开 (0.0246 mm²) 到 R20 die12 (0.002116 mm²)，面积累计缩小 11.6×，对齐论文 0.0022 mm² 指标。'},
-    power_uW:{t:54.0, unit:'µW', min:35, max:150, lower:true, fmt:v=>v.toFixed(1), cap:'通过 SVT 精简逻辑、分组移位时钟与本地 M1 延时，核心功耗从 136.4 µW 降至 52.8–53.3 µW（对齐论文 54 µW 指标）。'},
-    fom_fJ:{t:6.1, unit:'fJ', min:2, max:20, lower:true, fmt:v=>v.toFixed(2), cap:'Walden FoM 从 17.43 fJ/step 持续优化至 5.24 fJ/step（达到论文 6.1 fJ 复现门槛）。'},
-    sfdr_dB:{t:65.1, unit:'dB', min:53, max:70, lower:false, fmt:v=>v.toFixed(1), cap:'引入非对称采样与尾管精修后，近 Nyquist 含噪 SFDR 从 55.8 dB 提升至 66.05–67.64 dB（达到论文 65.1 dB 复现门槛）。'}
+    area_mm2:{t:0.0022, unit:'mm²', min:0, max:0.028, lower:true, fmt:v=>v<0.005?v.toFixed(4):v.toFixed(3),
+      cap_zh:'从 V5 平面展开 (0.0246 mm²) 到 R20 die12 (0.002116 mm²)，面积累计缩小 11.6×，对齐论文 0.0022 mm² 指标。',
+      cap_en:'Core area compacted 11.6× from planar V5 (0.0246 mm²) to 3D-stacked R20 die12 (0.002116 mm²), aligning with the 0.0022 mm² paper target.'},
+    power_uW:{t:54.0, unit:'µW', min:35, max:150, lower:true, fmt:v=>v.toFixed(1),
+      cap_zh:'通过 SVT 精简逻辑、分组移位时钟与本地 M1 延时，核心功耗从 136.4 µW 降至 52.8–53.3 µW（对齐论文 54 µW 指标）。',
+      cap_en:'SVT compact logic, split shift-clocking, and localized M1 delay reduced core power from 136.4 µW to 52.8–53.3 µW (matching the 54 µW target).'},
+    fom_fJ:{t:6.1, unit:'fJ', min:2, max:20, lower:true, fmt:v=>v.toFixed(2),
+      cap_zh:'Walden FoM 从 17.43 fJ/step 持续优化至 5.24 fJ/step（达到论文 6.1 fJ 复现门槛）。',
+      cap_en:'Walden FoM improved from 17.43 fJ/step to 5.24 fJ/step across 20 iterations (meeting the 6.1 fJ/conv-step target).'},
+    sfdr_dB:{t:65.1, unit:'dB', min:53, max:70, lower:false, fmt:v=>v.toFixed(1),
+      cap_zh:'引入非对称采样与尾管精修后，近 Nyquist 含噪 SFDR 从 55.8 dB 提升至 66.05–67.64 dB（达到论文 65.1 dB 复现门槛）。',
+      cap_en:'Asymmetric sampling and tail-device tuning raised near-Nyquist noisy SFDR from 55.8 dB to 66.05–67.64 dB (meeting the 65.1 dB target).'}
   }[metric];
   const evo = DATA.evolution;
   const svg = document.getElementById('evoSvg');
@@ -4833,7 +4744,7 @@ function renderEvo(metric, btn){
     out += `<text x="${x}" y="${H-14}" text-anchor="middle" fill="#9FB3C8" font-size="11.5" font-weight="600">${e.id}</text>`;
   });
   svg.innerHTML = out;
-  document.getElementById('evoCaption').textContent = cfg.cap;
+  document.getElementById('evoCaption').textContent = LANG === 'zh' ? cfg.cap_zh : cfg.cap_en;
 }
 
 function renderSS85(){
@@ -4893,22 +4804,20 @@ function renderCases(filter, btn){
   }).join('');
 }
 
-function copyText(id, btn){
-  const t = document.getElementById(id).textContent;
-  navigator.clipboard.writeText(t).then(()=>{
-    const old = btn.textContent;
-    btn.textContent = '已复制 ✓';
-    setTimeout(()=>btn.textContent = old, 1600);
-  });
-}
-
-// Boot
-renderScore('vb555500');
-initFftTabs();
-renderFft('vb555500_n12345');
-renderEvo('area_mm2');
-renderSS85();
-renderCases('all');
+// Boot (auto-detect ?lang=en/zh or browser locale)
+(function(){
+  const p = new URLSearchParams(window.location.search).get('lang');
+  if(p === 'en' || p === 'zh'){
+    LANG = p;
+  } else {
+    LANG = (navigator.language || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  }
+  initFftTabs();
+  renderFft('vb555500_n12345');
+  renderSS85();
+  renderCases('all');
+  applyLang();
+})();
 </script>
 </body>
 </html>
