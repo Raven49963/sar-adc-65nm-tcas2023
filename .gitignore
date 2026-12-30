@@ -1,0 +1,23 @@
+# Never commit proprietary EDA / PDK / raw simulation artifacts
+*.gds
+*.gds2
+*.oas
+*.cdl
+*.pex
+*.pxi
+*.scs
+*.sp
+*.cir
+*.rep
+*.rdb
+*.db
+*.log
+*.va
+*.zip
+*.tar
+*.gz
+*.pdf
+events.csv
+__pycache__/
+.DS_Store
+Thumbs.db

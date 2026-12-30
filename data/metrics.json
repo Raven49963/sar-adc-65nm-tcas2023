@@ -1,0 +1,810 @@
+{
+  "project": "65nm Passive-SDC 10-bit 20 MS/s SAR ADC",
+  "paper_doi": "10.1109/TCSI.2022.3203792",
+  "release_id": "R20_die12_v1.0.0",
+  "candidate": "die12",
+  "process": "65 nm CMOS; exact original process not established",
+  "targets": {
+    "SNDR_dB": 54.7,
+    "SFDR_dB": 65.1,
+    "core_uW": 54.0,
+    "FoM_fJ": 6.1,
+    "area_mm2": 0.0022
+  },
+  "VDD_V": 1,
+  "fs_Hz": 20000000.0,
+  "resolution_bit": 10,
+  "core_area_mm2": 0.002116044,
+  "die_area_mm2": 0.1024,
+  "inl_measured_LSB": null,
+  "dnl_measured_LSB": null,
+  "static_model_only": {
+    "n": 5000000,
+    "DNL_abs_LSB": 0.00956648423994011,
+    "INL_abs_LSB": 0.021552945514486055,
+    "inner_missing": 0
+  },
+  "pre_layout_same_revision": null,
+  "tests": {
+    "tt32": {
+      "functional": true,
+      "samples": 32,
+      "valid_rate_Msps": 20.001195889875586,
+      "core_uW": 52.972,
+      "peak_reset_mV": 0.321,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 57.152895044303904,
+      "SFDR_dB": 62.95605676180702,
+      "FoM_fJ": 4.498788932605026,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": false,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": true,
+        "stimulus": {
+          "noise_seed": null,
+          "noisefmax": null,
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.51782,
+          "fin_Hz": 9375000.0
+        }
+      },
+      "unmet": [
+        "SFDR_dB"
+      ]
+    },
+    "mc014125": {
+      "functional": true,
+      "samples": 7,
+      "valid_rate_Msps": 20.003150198859576,
+      "core_uW": 53.013,
+      "peak_reset_mV": 0.308,
+      "gain_full_V_V": 1.14615315752116,
+      "gain_near_bias_V_V": 1.1478329977309953,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "range_920mV": {
+      "functional": true,
+      "samples": 10,
+      "valid_rate_Msps": 20.000831109423558,
+      "core_uW": 51.909,
+      "peak_reset_mV": 0.323,
+      "gain_full_V_V": 1.14593929643568,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "ss85": {
+      "functional": true,
+      "samples": 17,
+      "valid_rate_Msps": 20.002129100643437,
+      "core_uW": 52.557,
+      "peak_reset_mV": 0.501,
+      "gain_full_V_V": 1.1461364882356189,
+      "gain_near_bias_V_V": 1.1463226649658775,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "ff0": {
+      "functional": true,
+      "samples": 17,
+      "valid_rate_Msps": 20.001287514497232,
+      "core_uW": 53.748,
+      "peak_reset_mV": 0.271,
+      "gain_full_V_V": 1.1461235407871215,
+      "gain_near_bias_V_V": 1.146817618319432,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "tt128_seed12345": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.000057429736405,
+      "core_uW": 52.921,
+      "peak_reset_mV": 0.635,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 56.48639829962068,
+      "SFDR_dB": 67.6369296158665,
+      "FoM_fJ": 4.852945878027272,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 12345,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.51782,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": []
+    },
+    "tt128_seed72341": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 19.99999733522157,
+      "core_uW": 52.887,
+      "peak_reset_mV": 0.642,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 54.188750570245276,
+      "SFDR_dB": 66.01022273593205,
+      "FoM_fJ": 6.31858996226486,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": false,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": false,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 72341,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.51782,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": [
+        "SNDR_dB",
+        "FoM_fJ"
+      ]
+    },
+    "tone_paper": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.000144126274513,
+      "core_uW": 52.801,
+      "peak_reset_mV": 0.641,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 55.82135473216097,
+      "SFDR_dB": 66.51665347478374,
+      "FoM_fJ": 5.22727135659749,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": true,
+        "stimulus": {
+          "noise_seed": 12345,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.92,
+          "bias_V": 0.51782,
+          "fin_Hz": 9499375.0
+        }
+      },
+      "unmet": []
+    },
+    "tt27": {
+      "functional": true,
+      "samples": 17,
+      "valid_rate_Msps": 20.00379321562429,
+      "core_uW": 52.631,
+      "peak_reset_mV": 0.316,
+      "gain_full_V_V": 1.1463304140900716,
+      "gain_near_bias_V_V": 1.1534489368018315,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "sf27": {
+      "functional": true,
+      "samples": 17,
+      "valid_rate_Msps": 20.004670350871518,
+      "core_uW": 52.742,
+      "peak_reset_mV": 0.331,
+      "gain_full_V_V": 1.1461314827154816,
+      "gain_near_bias_V_V": 1.1475419162493017,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "fs27": {
+      "functional": true,
+      "samples": 17,
+      "valid_rate_Msps": 20.000960892291783,
+      "core_uW": 52.842,
+      "peak_reset_mV": 0.304,
+      "gain_full_V_V": 1.146084172249179,
+      "gain_near_bias_V_V": 1.145895538221011,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "mc24126": {
+      "functional": true,
+      "samples": 7,
+      "valid_rate_Msps": 20.006481782737737,
+      "core_uW": 52.754,
+      "peak_reset_mV": 0.413,
+      "gain_full_V_V": 1.1462156286644989,
+      "gain_near_bias_V_V": 1.1482413239614324,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "mc34127": {
+      "functional": true,
+      "samples": 7,
+      "valid_rate_Msps": 20.00879770540418,
+      "core_uW": 52.417,
+      "peak_reset_mV": 0.417,
+      "gain_full_V_V": 1.1460853861780684,
+      "gain_near_bias_V_V": 1.1470892285581835,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "mc44128": {
+      "functional": true,
+      "samples": 7,
+      "valid_rate_Msps": 20.0086056021878,
+      "core_uW": 52.526,
+      "peak_reset_mV": 0.412,
+      "gain_full_V_V": 1.1460227910331093,
+      "gain_near_bias_V_V": 1.1480393058989145,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "mc54129": {
+      "functional": true,
+      "samples": 7,
+      "valid_rate_Msps": 20.001270722727835,
+      "core_uW": 51.969,
+      "peak_reset_mV": 0.41,
+      "gain_full_V_V": 1.1461342682182059,
+      "gain_near_bias_V_V": 1.1494029488578572,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "ramp65": {
+      "functional": true,
+      "samples": 65,
+      "valid_rate_Msps": 20.001126345799275,
+      "core_uW": 52.83,
+      "peak_reset_mV": 0.318,
+      "gain_full_V_V": 1.1461153951047316,
+      "gain_near_bias_V_V": 1.1458766982911708,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "zoom": {
+      "functional": true,
+      "samples": 25,
+      "valid_rate_Msps": 20.00274259156327,
+      "core_uW": 53.053,
+      "peak_reset_mV": 0.317,
+      "gain_full_V_V": 1.1458995276648736,
+      "gain_near_bias_V_V": 1.1458995276648736,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "tone_low": {
+      "functional": true,
+      "samples": 32,
+      "valid_rate_Msps": 20.00126208787552,
+      "core_uW": 52.423,
+      "peak_reset_mV": 0.32,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 59.63279967705394,
+      "SFDR_dB": 65.83157299196661,
+      "FoM_fJ": 3.346289649654934,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": true,
+        "stimulus": {
+          "noise_seed": null,
+          "noisefmax": null,
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.51782,
+          "fin_Hz": 625000.0
+        }
+      },
+      "unmet": []
+    },
+    "tone_mid": {
+      "functional": true,
+      "samples": 32,
+      "valid_rate_Msps": 19.99957132388549,
+      "core_uW": 52.639,
+      "peak_reset_mV": 0.322,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 58.248929827643124,
+      "SFDR_dB": 64.41579566116177,
+      "FoM_fJ": 3.9404849905244514,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": false,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": true,
+        "stimulus": {
+          "noise_seed": null,
+          "noisefmax": null,
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.51782,
+          "fin_Hz": 5625000.0
+        }
+      },
+      "unmet": [
+        "SFDR_dB"
+      ]
+    },
+    "tone_clean": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 19.999922491366185,
+      "core_uW": 52.714,
+      "peak_reset_mV": 0.322,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 56.918815711322274,
+      "SFDR_dB": 64.70066706841801,
+      "FoM_fJ": 4.599179426553795,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": false,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": null,
+          "noisefmax": null,
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.51782,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": [
+        "SFDR_dB"
+      ]
+    },
+    "tone_full": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 19.99995519338515,
+      "core_uW": 52.949,
+      "peak_reset_mV": 0.633,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 55.73009947831177,
+      "SFDR_dB": 65.67961856020354,
+      "FoM_fJ": 5.297291569519201,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 12345,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.92,
+          "bias_V": 0.51782,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": []
+    },
+    "ss85_repeat": {
+      "functional": true,
+      "samples": 28,
+      "valid_rate_Msps": 20.001959993813262,
+      "core_uW": 50.706,
+      "peak_reset_mV": 0.555,
+      "gain_full_V_V": 1.1464879489645872,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "midcal": {
+      "functional": true,
+      "samples": 22,
+      "valid_rate_Msps": 19.997297303751495,
+      "core_uW": 53.052,
+      "peak_reset_mV": 0.317,
+      "gain_full_V_V": 1.145176662666409,
+      "gain_near_bias_V_V": 1.145176662666409,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "ss85_jump": {
+      "functional": true,
+      "samples": 12,
+      "valid_rate_Msps": 19.99718216977431,
+      "core_uW": 51.675,
+      "peak_reset_mV": 0.539,
+      "gain_full_V_V": 1.1450469501060905,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "ss85_long": {
+      "functional": true,
+      "samples": 48,
+      "valid_rate_Msps": 20.00026073284986,
+      "core_uW": 51.682,
+      "peak_reset_mV": 0.539,
+      "gain_full_V_V": 1.1451813747071007,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": null,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "tone_full_seed72341": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 19.999797739823812,
+      "core_uW": 52.948,
+      "peak_reset_mV": 0.64,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 54.87244533441188,
+      "SFDR_dB": 62.27685904151653,
+      "FoM_fJ": 5.84699410662201,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": false,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 72341,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.92,
+          "bias_V": 0.51782,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": [
+        "SFDR_dB"
+      ]
+    },
+    "tone_paper_seed72341": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.000112542215028,
+      "core_uW": 52.962,
+      "peak_reset_mV": 0.636,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.51782,
+      "SNDR_dB": 55.70538338065609,
+      "SFDR_dB": 66.20091024677394,
+      "FoM_fJ": 5.313692522742498,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": true,
+        "stimulus": {
+          "noise_seed": 72341,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.92,
+          "bias_V": 0.51782,
+          "fin_Hz": 9499375.0
+        }
+      },
+      "unmet": []
+    },
+    "vb530000_full_n12345": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.000341492107665,
+      "core_uW": 53.196,
+      "peak_reset_mV": 0.633,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.53,
+      "SNDR_dB": 56.242738810677714,
+      "SFDR_dB": 66.7690858782639,
+      "FoM_fJ": 5.016959229428533,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 12345,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.92,
+          "bias_V": 0.53,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": []
+    },
+    "vb530000_full_n72341": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.0002782145423,
+      "core_uW": 53.212,
+      "peak_reset_mV": 0.64,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.53,
+      "SNDR_dB": 54.98800474003274,
+      "SFDR_dB": 63.539511759926874,
+      "FoM_fJ": 5.798479582152304,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": false,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 72341,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.92,
+          "bias_V": 0.53,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": [
+        "SFDR_dB"
+      ]
+    },
+    "vb555500_center": {
+      "functional": true,
+      "samples": 9,
+      "valid_rate_Msps": 19.990266327135156,
+      "core_uW": 53.468,
+      "peak_reset_mV": 0.317,
+      "gain_full_V_V": 1.1438276659276598,
+      "gain_near_bias_V_V": 1.1438276659276598,
+      "input_bias_V": 0.5555,
+      "SNDR_dB": null,
+      "SFDR_dB": null,
+      "FoM_fJ": null,
+      "performance": null,
+      "unmet": []
+    },
+    "vb555500_n12345": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.000386165329587,
+      "core_uW": 53.286,
+      "peak_reset_mV": 0.634,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.5555,
+      "SNDR_dB": 55.88444253822605,
+      "SFDR_dB": 66.05182077225861,
+      "FoM_fJ": 5.237105391347836,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 12345,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.5555,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": []
+    },
+    "vb555500_n72341": {
+      "functional": true,
+      "samples": 128,
+      "valid_rate_Msps": 20.000091452332267,
+      "core_uW": 53.279,
+      "peak_reset_mV": 0.641,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.5555,
+      "SNDR_dB": 55.409532271619625,
+      "SFDR_dB": 65.78076364482561,
+      "FoM_fJ": 5.5307259286681045,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": true,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": true,
+        "diagnostic": false,
+        "stimulus": {
+          "noise_seed": 72341,
+          "noisefmax": "5G",
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.5555,
+          "fin_Hz": 9531250.0
+        }
+      },
+      "unmet": []
+    },
+    "vb555500_tt32": {
+      "functional": true,
+      "samples": 32,
+      "valid_rate_Msps": 19.999538915305383,
+      "core_uW": 53.024,
+      "peak_reset_mV": 0.323,
+      "gain_full_V_V": null,
+      "gain_near_bias_V_V": null,
+      "input_bias_V": 0.5555,
+      "SNDR_dB": 57.33629510953727,
+      "SFDR_dB": 63.07210054306661,
+      "FoM_fJ": 4.409108816811641,
+      "performance": {
+        "per_metric": {
+          "SNDR_dB": true,
+          "SFDR_dB": false,
+          "core_uW": true,
+          "FoM_fJ": true,
+          "area_mm2": true
+        },
+        "all_five": false,
+        "diagnostic": true,
+        "stimulus": {
+          "noise_seed": null,
+          "noisefmax": null,
+          "fs_Hz": 20000000.0,
+          "Vpp": 0.87,
+          "bias_V": 0.5555,
+          "fin_Hz": 9375000.0
+        }
+      },
+      "unmet": [
+        "SFDR_dB"
+      ]
+    }
+  }
+}
